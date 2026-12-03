@@ -55,78 +55,78 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btIncluirOnClick() {
-        val registro = ContentValues()
-        registro.put("nome", binding.etNome.text.toString())
-        registro.put("telefone", binding.etTelefone.text.toString())
-
-        banco.insert("cadastro", null, registro)
-
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+//        val registro = ContentValues()
+//        registro.put("nome", binding.etNome.text.toString())
+//        registro.put("telefone", binding.etTelefone.text.toString())
+//
+//        banco.insert("cadastro", null, registro)
+//
+//        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
 
 
     }
 
     fun btAlterarOnClick() {
-        val registro = ContentValues()
-        registro.put("nome", binding.etNome.text.toString())
-        registro.put("telefone", binding.etTelefone.text.toString())
-
-        banco.update("cadastro", registro, "_id = ${binding.etCod.text.toString()}", null )
-
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+//        val registro = ContentValues()
+//        registro.put("nome", binding.etNome.text.toString())
+//        registro.put("telefone", binding.etTelefone.text.toString())
+//
+//        banco.update("cadastro", registro, "_id = ${binding.etCod.text.toString()}", null )
+//
+//        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
     }
 
     fun btExcluirOnClick() {
-        banco.delete("cadastro", "_id = ${binding.etCod.text.toString()}", null )
-
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+//        banco.delete("cadastro", "_id = ${binding.etCod.text.toString()}", null )
+//
+//        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
     }
 
     fun btPesquisarOnClick() {
-        val cursor: Cursor = banco.query(
-            "cadastro",
-            null,
-            "_id =${binding.etCod.text.toString()}",
-            null,
-            null,
-            null,
-            null
-        )
-
-        if(cursor.moveToNext()){
-            binding.etNome.setText(cursor.getString(NOME))
-            binding.etTelefone.setText(cursor.getString(TELEFONE))
-        } else {
-            Toast.makeText(this, "Registro não Encontrado", Toast.LENGTH_SHORT).show()
-        }
+//        val cursor: Cursor = banco.query(
+//            "cadastro",
+//            null,
+//            "_id =${binding.etCod.text.toString()}",
+//            null,
+//            null,
+//            null,
+//            null
+//        )
+//
+//        if(cursor.moveToNext()){
+//            binding.etNome.setText(cursor.getString(NOME))
+//            binding.etTelefone.setText(cursor.getString(TELEFONE))
+//        } else {
+//            Toast.makeText(this, "Registro não Encontrado", Toast.LENGTH_SHORT).show()
+//        }
     }
 
     fun btListarOnClick() {
-        val cursor: Cursor = banco.query(
-            "cadastro",
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-        )
-
-        val saida = StringBuilder()
-
-        while (cursor.moveToNext()){
-            saida.append(cursor.getString(NOME))
-            saida.append(" - ")
-            saida.append(cursor.getString(TELEFONE))
-            saida.append("\n")
-        }
-
-        Toast.makeText(this, saida.toString(), Toast.LENGTH_SHORT).show()
+//        val cursor: Cursor = banco.query(
+//            "cadastro",
+//            null,
+//            null,
+//            null,
+//            null,
+//            null,
+//            null
+//        )
+//
+//        val saida = StringBuilder()
+//
+//        while (cursor.moveToNext()){
+//            saida.append(cursor.getString(NOME))
+//            saida.append(" - ")
+//            saida.append(cursor.getString(TELEFONE))
+//            saida.append("\n")
+//        }
+//
+//        Toast.makeText(this, saida.toString(), Toast.LENGTH_SHORT).show()
     }
 
-    companion object {
-        private const val ID = 0
-        private const val NOME = 1
-        private const val TELEFONE = 2
-    }
+//    companion object {
+//        private const val ID = 0
+//        private const val NOME = 1
+//        private const val TELEFONE = 2
+//    }
 }
