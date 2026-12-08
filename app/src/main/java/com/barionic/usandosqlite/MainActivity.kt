@@ -9,13 +9,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.barionic.usandosqlite.database.DatabaseHandler
 import com.barionic.usandosqlite.databinding.ActivityMainBinding
+import com.barionic.usandosqlite.entity.Cadastro
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    private lateinit var banco: SQLiteDatabase
+    private lateinit var banco: DatabaseHandler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,8 +31,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        banco = openOrCreateDatabase("banco.db", MODE_PRIVATE, null)
-        //banco.execSQL("CREATE TABLE IF NOT EXISTS cadastro(_id INTEGER PRIMARY KEY AUTOINCREMENT, nome TEXT, telefone TEXT)")
+        banco = DatabaseHandler(this)
 
         binding.btIncluir.setOnClickListener {
             btIncluirOnClick()
@@ -55,78 +56,60 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btIncluirOnClick() {
-//        val registro = ContentValues()
-//        registro.put("nome", binding.etNome.text.toString())
-//        registro.put("telefone", binding.etTelefone.text.toString())
-//
-//        banco.insert("cadastro", null, registro)
-//
-//        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+        val cadastro = Cadastro(
+            0,
+            binding.etNome.text.toString(),
+            binding.etTelefone.text.toString()
+        )
+
+        banco.incluir(cadastro)
+
+        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
 
 
     }
 
     fun btAlterarOnClick() {
-//        val registro = ContentValues()
-//        registro.put("nome", binding.etNome.text.toString())
-//        registro.put("telefone", binding.etTelefone.text.toString())
-//
-//        banco.update("cadastro", registro, "_id = ${binding.etCod.text.toString()}", null )
-//
-//        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+        val cadastro = Cadastro(
+            binding.etCod.text.toString().toInt(),
+            binding.etNome.text.toString(),
+            binding.etTelefone.text.toString()
+        )
+
+        banco.alterar(cadastro)
+
+        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
     }
 
     fun btExcluirOnClick() {
-//        banco.delete("cadastro", "_id = ${binding.etCod.text.toString()}", null )
-//
-//        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+        banco.excluir(binding.etCod.text.toString().toInt())
+
+        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
     }
 
     fun btPesquisarOnClick() {
-//        val cursor: Cursor = banco.query(
-//            "cadastro",
-//            null,
-//            "_id =${binding.etCod.text.toString()}",
-//            null,
-//            null,
-//            null,
-//            null
-//        )
-//
-//        if(cursor.moveToNext()){
-//            binding.etNome.setText(cursor.getString(NOME))
-//            binding.etTelefone.setText(cursor.getString(TELEFONE))
-//        } else {
-//            Toast.makeText(this, "Registro não Encontrado", Toast.LENGTH_SHORT).show()
-//        }
+        val cadastro = banco.pesquisar(binding.etCod.text.toString().toInt())
+
+        if(cadastro != null){
+            binding.etNome.setText(cadastro.nome)
+            binding.etTelefone.setText(cadastro.telefone)
+        } else {
+            Toast.makeText(this, "Registro não Encontrado", Toast.LENGTH_SHORT).show()
+        }
     }
 
     fun btListarOnClick() {
-//        val cursor: Cursor = banco.query(
-//            "cadastro",
-//            null,
-//            null,
-//            null,
-//            null,
-//            null,
-//            null
-//        )
-//
-//        val saida = StringBuilder()
-//
-//        while (cursor.moveToNext()){
-//            saida.append(cursor.getString(NOME))
-//            saida.append(" - ")
-//            saida.append(cursor.getString(TELEFONE))
-//            saida.append("\n")
-//        }
-//
-//        Toast.makeText(this, saida.toString(), Toast.LENGTH_SHORT).show()
-    }
+        val registros = banco.listar()
 
-//    companion object {
-//        private const val ID = 0
-//        private const val NOME = 1
-//        private const val TELEFONE = 2
-//    }
+        val saida = StringBuilder()
+
+        registros.forEach{ cadastro ->
+            saida.append(cadastro.nome)
+            saida.append(" - ")
+            saida.append(cadastro.telefone)
+            saida.append("\n")
+        }
+
+        Toast.makeText(this, saida.toString(), Toast.LENGTH_SHORT).show()
+    }
 }
