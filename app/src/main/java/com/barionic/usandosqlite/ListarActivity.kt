@@ -2,6 +2,7 @@ package com.barionic.usandosqlite
 
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.SimpleCursorAdapter
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,7 +13,7 @@ import com.barionic.usandosqlite.databinding.ActivityListarBinding
 class ListarActivity : AppCompatActivity() {
 
     private lateinit var binding : ActivityListarBinding
-
+    private lateinit var banco: DatabaseHandler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,17 +26,34 @@ class ListarActivity : AppCompatActivity() {
             insets
         }
 
+        banco = DatabaseHandler.getInstance(this)
+
         montarListaInicial()
 
     }
 
     private fun montarListaInicial(){
-        val registros = listOf<String>("Brasil","Argentina", "Paraguai", "Uruguai")
+        /*
+        val registros = listOf<String>("Brasil","Argentina", "Paraguai", "Uruguai") //lista estática
 
         val adapter = ArrayAdapter(
             this, //quem esta "mantendo" a tela
             android.R.layout.simple_list_item_1, //destino dos dados
             registros //origem dos dados
+        )
+
+        binding.lvCadastro.adapter = adapter
+        */
+
+        val registros = banco.listarCursor()
+
+        val adapter = SimpleCursorAdapter(
+            this,
+            android.R.layout.simple_list_item_1,
+            registros,
+            arrayOf("nome"),
+            intArrayOf(android.R.id.text1),
+            0
         )
 
         binding.lvCadastro.adapter = adapter
