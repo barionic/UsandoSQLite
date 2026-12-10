@@ -1,6 +1,7 @@
 package com.barionic.usandosqlite
 
 import android.content.ContentValues
+import android.content.Intent
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.os.Bundle
@@ -99,6 +100,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btListarOnClick() {
+        val intent = Intent(this, ListarActivity::class.java)
+        startActivity(intent)
+
+        /*
         val registros = banco.listar()
 
         val saida = StringBuilder()
@@ -111,5 +116,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         Toast.makeText(this, saida.toString(), Toast.LENGTH_SHORT).show()
+        */
     }
 }
