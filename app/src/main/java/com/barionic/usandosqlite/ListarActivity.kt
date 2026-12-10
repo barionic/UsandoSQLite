@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.barionic.usandosqlite.adapter.ElementoListaAdapter
 import com.barionic.usandosqlite.database.DatabaseHandler
 import com.barionic.usandosqlite.databinding.ActivityListarBinding
 
@@ -45,6 +46,7 @@ class ListarActivity : AppCompatActivity() {
         binding.lvCadastro.adapter = adapter
         */
 
+        /*
         val registros = banco.listarCursor()
 
         val adapter = SimpleCursorAdapter(
@@ -57,6 +59,13 @@ class ListarActivity : AppCompatActivity() {
         )
 
         binding.lvCadastro.adapter = adapter
+        */
+
+        val registros = banco.listar()
+
+        val adapter = ElementoListaAdapter(this, registros)
+
+        binding.lvCadastro.adapter= adapter
     }
 
 }
