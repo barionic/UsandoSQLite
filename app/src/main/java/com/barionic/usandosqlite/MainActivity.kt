@@ -5,6 +5,7 @@ import android.content.Intent
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -34,13 +35,15 @@ class MainActivity : AppCompatActivity() {
 
         banco = DatabaseHandler.getInstance(this)
 
-        binding.etCod.setText(intent.getIntExtra("id", 0).toString())
-        binding.etNome.setText(intent.getStringExtra("nome" ))
-        binding.etTelefone.setText(intent.getStringExtra("telefone", ))
+        if (intent.getIntExtra("id", 0) != 0){ //ta vindo da tela de Editar
+            binding.etCod.setText(intent.getIntExtra("id", 0).toString())
+            binding.etNome.setText(intent.getStringExtra("nome" ))
+            binding.etTelefone.setText(intent.getStringExtra("telefone", ))
+        } else{ //nova inclusão
+            binding.btExcluir.visibility = View.GONE
+            binding.btPesquisar.visibility = View.GONE
+        }
 
-//        binding.btIncluir.setOnClickListener {
-//            btIncluirOnClick()
-//        }
 
         binding.btAlterar.setOnClickListener {
             btAlterarOnClick()
@@ -60,30 +63,29 @@ class MainActivity : AppCompatActivity() {
 
     }
 
-    fun btIncluirOnClick() {
-        val cadastro = Cadastro(
-            0,
-            binding.etNome.text.toString(),
-            binding.etTelefone.text.toString()
-        )
-
-        banco.incluir(cadastro)
-
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
-
-
-    }
-
     fun btAlterarOnClick() {
-        val cadastro = Cadastro(
-            binding.etCod.text.toString().toInt(),
-            binding.etNome.text.toString(),
-            binding.etTelefone.text.toString()
-        )
+        if (binding.etCod.text.toString().isEmpty()){ //inclusão de registro
+            val cadastro = Cadastro(
+                0,
+                binding.etNome.text.toString(),
+                binding.etTelefone.text.toString()
+            )
 
-        banco.alterar(cadastro)
+            banco.incluir(cadastro)
 
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Sucesso | Incluido", Toast.LENGTH_SHORT).show()
+        } else { //alteracao de registro
+            val cadastro = Cadastro(
+                binding.etCod.text.toString().toInt(),
+                binding.etNome.text.toString(),
+                binding.etTelefone.text.toString()
+            )
+
+            banco.alterar(cadastro)
+
+            Toast.makeText(this, "Sucesso | Editado", Toast.LENGTH_SHORT).show()
+
+        }
 
         finish()
     }
