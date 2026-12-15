@@ -34,7 +34,7 @@ class ElementoListaAdapter(val context: Context, val registros: MutableList<Cada
         p2: ViewGroup?
     ): View? {
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
- 
+
         val v = inflater.inflate( R.layout.elemento_lista, null)
 
         val tvNomeElementoLista = v.findViewById<TextView>(R.id.tvNomeElementoLista)
@@ -54,6 +54,9 @@ class ElementoListaAdapter(val context: Context, val registros: MutableList<Cada
         btEditarElementoLista.setOnClickListener{
             //Toast.makeText(context, "Item $pos Pressionado", Toast.LENGTH_SHORT).show()
             val intent = Intent(context, MainActivity::class.java)
+            intent.putExtra("id", registros.get(pos).id)
+            intent.putExtra("nome", registros.get(pos).nome)
+            intent.putExtra("telefone", registros.get(pos).telefone)
             context.startActivity(intent)
         }
 
