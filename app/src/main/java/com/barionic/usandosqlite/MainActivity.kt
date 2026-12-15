@@ -38,9 +38,9 @@ class MainActivity : AppCompatActivity() {
         binding.etNome.setText(intent.getStringExtra("nome" ))
         binding.etTelefone.setText(intent.getStringExtra("telefone", ))
 
-        binding.btIncluir.setOnClickListener {
-            btIncluirOnClick()
-        }
+//        binding.btIncluir.setOnClickListener {
+//            btIncluirOnClick()
+//        }
 
         binding.btAlterar.setOnClickListener {
             btAlterarOnClick()
@@ -54,9 +54,9 @@ class MainActivity : AppCompatActivity() {
             btPesquisarOnClick()
         }
 
-        binding.btListar.setOnClickListener {
-            btListarOnClick()
-        }
+//        binding.btListar.setOnClickListener {
+//            btListarOnClick()
+//        }
 
     }
 
@@ -84,12 +84,16 @@ class MainActivity : AppCompatActivity() {
         banco.alterar(cadastro)
 
         Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+
+        finish()
     }
 
     fun btExcluirOnClick() {
         banco.excluir(binding.etCod.text.toString().toInt())
 
         Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+
+        finish()
     }
 
     fun btPesquisarOnClick() {
