@@ -1,6 +1,7 @@
 package com.barionic.usandosqlite.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +10,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import com.barionic.usandosqlite.MainActivity
 import com.barionic.usandosqlite.R
 import com.barionic.usandosqlite.entity.Cadastro
 
@@ -32,7 +34,7 @@ class ElementoListaAdapter(val context: Context, val registros: MutableList<Cada
         p2: ViewGroup?
     ): View? {
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-
+ 
         val v = inflater.inflate( R.layout.elemento_lista, null)
 
         val tvNomeElementoLista = v.findViewById<TextView>(R.id.tvNomeElementoLista)
@@ -50,7 +52,9 @@ class ElementoListaAdapter(val context: Context, val registros: MutableList<Cada
         }
 
         btEditarElementoLista.setOnClickListener{
-            Toast.makeText(context, "Item $pos Pressionado", Toast.LENGTH_SHORT).show()
+            //Toast.makeText(context, "Item $pos Pressionado", Toast.LENGTH_SHORT).show()
+            val intent = Intent(context, MainActivity::class.java)
+            context.startActivity(intent)
         }
 
         return v
