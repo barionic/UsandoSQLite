@@ -2,6 +2,7 @@ package com.barionic.usandosqlite
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.ArrayAdapter
 import android.widget.SimpleCursorAdapter
 import androidx.activity.enableEdgeToEdge
@@ -35,8 +36,9 @@ class ListarActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        montarListaInicial()
+        //montarListaInicial()
 
+        Log.i("ciclodevida", "OnCreate Executado")
     }
 
     private fun montarListaInicial(){
@@ -74,4 +76,36 @@ class ListarActivity : AppCompatActivity() {
         binding.lvCadastro.adapter= adapter
     }
 
+    override fun onStart() {
+        super.onStart()
+        montarListaInicial()
+        Log.i("ciclodevida", "OnStart Executado")
+    }
+//tudo que eu INICIO no start, FINALIZO no stop
+    override fun onStop() {
+        super.onStop()
+        Log.i("ciclodevida", "onStop Executado")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.i("ciclodevida", "OnResume Executado")
+    }
+    //tudo que eu INICIO no onResume, FINALIZO no onPause
+    override fun onPause() {
+        super.onPause()
+        Log.i("ciclodevida", "onPause Executado")
+    }
+
+    override fun onDestroy() { //tudo que eu INICIO no onCreate, FINALIZO no onDestroy
+        super.onDestroy()
+        Log.i("ciclodevida", "onDestroy Executado")
+    }
+
+    override fun onRestart() { //se veio no estado de stop, retome
+        super.onRestart()
+        Log.i("ciclodevida", "onRestart Executado")
+    }
+
+    //ROTACIONAR TELA -> (onPause+onStop+onDestroy) + (onCreate+onStart+onResume)
 }

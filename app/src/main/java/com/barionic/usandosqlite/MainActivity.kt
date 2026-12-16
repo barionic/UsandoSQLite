@@ -109,23 +109,4 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun btListarOnClick() {
-        val intent = Intent(this, ListarActivity::class.java)
-        startActivity(intent)
-
-        /*
-        val registros = banco.listar()
-
-        val saida = StringBuilder()
-
-        registros.forEach{ cadastro ->
-            saida.append(cadastro.nome)
-            saida.append(" - ")
-            saida.append(cadastro.telefone)
-            saida.append("\n")
-        }
-
-        Toast.makeText(this, saida.toString(), Toast.LENGTH_SHORT).show()
-        */
-    }
 }
