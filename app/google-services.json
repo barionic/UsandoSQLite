@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "80957683795",
+    "project_id": "usandosqlite-347d7",
+    "storage_bucket": "usandosqlite-347d7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80957683795:android:df6f424aa685e171776ea6",
+        "android_client_info": {
+          "package_name": "com.barionic.usandosqlite"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeIzHgc0_8ZUqL0zXdjQu2BK-t3ITQs5s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

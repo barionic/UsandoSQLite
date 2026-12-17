@@ -9,9 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.barionic.usandosqlite.adapter.ElementoListaAdapter
 import com.barionic.usandosqlite.database.DatabaseHandler
 import com.barionic.usandosqlite.databinding.ActivityListarBinding
+import kotlinx.coroutines.launch
 
 class ListarActivity : AppCompatActivity() {
 
@@ -35,6 +37,23 @@ class ListarActivity : AppCompatActivity() {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }
+
+        binding.svFiltro.setOnQueryTextListener(object : android.widget.SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return false
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                lifecycleScope.launch {
+                    if (newText != null) {
+                        val registros = banco.search(newText)
+                        val adapter = ElementoListaAdapter(this@ListarActivity, registros)
+                        binding.lvCadastro.adapter = adapter
+                    }
+                }
+                return true
+            }
+        })
 
         //montarListaInicial()
 

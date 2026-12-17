@@ -16,6 +16,8 @@ import androidx.core.view.WindowInsetsCompat
 import com.barionic.usandosqlite.database.DatabaseHandler
 import com.barionic.usandosqlite.databinding.ActivityMainBinding
 import com.barionic.usandosqlite.entity.Cadastro
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.firestore
 
 class MainActivity : AppCompatActivity() {
 
@@ -66,7 +68,25 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btAlterarOnClick() {
-        if (binding.etCod.text.toString().isEmpty()){ //inclusão de registro
+        val banco = Firebase.firestore
+
+        val cadastro = hashMapOf(
+            "nome" to binding.etNome.text.toString(),
+            "telefone" to binding.etTelefone.text.toString()
+        )
+
+        banco.collection("cadastro")
+            .document(binding.etCod.text.toString())
+            .set(cadastro)
+            .addOnSuccessListener {
+                Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(this, "Erro ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+
+        /* if (binding.etCod.text.toString().isEmpty()){ //inclusão de registro
+
             val cadastro = Cadastro(
                 0,
                 binding.etNome.text.toString(),
@@ -87,7 +107,7 @@ class MainActivity : AppCompatActivity() {
 
             Toast.makeText(this, "Sucesso | Editado", Toast.LENGTH_SHORT).show()
 
-        }
+        } */
 
         finish()
     }
