@@ -31,7 +31,7 @@ class ListarActivity : AppCompatActivity() {
             insets
         }
 
-        banco = DatabaseHandler.getInstance(this)
+        banco = DatabaseHandler(this)
 
         binding.btIncluir.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
@@ -61,38 +61,13 @@ class ListarActivity : AppCompatActivity() {
     }
 
     private fun montarListaInicial(){
-        /*
-        val registros = listOf<String>("Brasil","Argentina", "Paraguai", "Uruguai") //lista estática
+       lifecycleScope.launch {
+           val registros = banco.listar()
 
-        val adapter = ArrayAdapter(
-            this, //quem esta "mantendo" a tela
-            android.R.layout.simple_list_item_1, //destino dos dados
-            registros //origem dos dados
-        )
+           val adapter = ElementoListaAdapter(this@ListarActivity, registros)
 
-        binding.lvCadastro.adapter = adapter
-        */
-
-        /*
-        val registros = banco.listarCursor()
-
-        val adapter = SimpleCursorAdapter(
-            this,
-            android.R.layout.simple_list_item_2,
-            registros,
-            arrayOf("nome", "telefone"),
-            intArrayOf(android.R.id.text1,android.R.id.text2),
-            0
-        )
-
-        binding.lvCadastro.adapter = adapter
-        */
-
-        val registros = banco.listar()
-
-        val adapter = ElementoListaAdapter(this, registros)
-
-        binding.lvCadastro.adapter= adapter
+           binding.lvCadastro.adapter= adapter
+       }
     }
 
     override fun onStart() {
@@ -110,7 +85,7 @@ class ListarActivity : AppCompatActivity() {
         super.onResume()
         Log.i("ciclodevida", "OnResume Executado")
     }
-    //tudo que eu INICIO no onResume, FINALIZO no onPause
+//tudo que eu INICIO no onResume, FINALIZO no onPause
     override fun onPause() {
         super.onPause()
         Log.i("ciclodevida", "onPause Executado")

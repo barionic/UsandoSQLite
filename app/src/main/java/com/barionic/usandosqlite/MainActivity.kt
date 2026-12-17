@@ -13,11 +13,13 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.barionic.usandosqlite.database.DatabaseHandler
 import com.barionic.usandosqlite.databinding.ActivityMainBinding
 import com.barionic.usandosqlite.entity.Cadastro
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.firestore
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -37,7 +39,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        banco = DatabaseHandler.getInstance(this)
+        banco = DatabaseHandler(this)
 
         if (intent.getIntExtra("id", 0) != 0){ //ta vindo da tela de Editar
             binding.etCod.setText(intent.getIntExtra("id", 0).toString())
@@ -68,56 +70,43 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun btAlterarOnClick() {
-        val banco = Firebase.firestore
+        lifecycleScope.launch {
+            if (binding.etCod.text.toString().isEmpty()){ //inclusão de registro
 
-        val cadastro = hashMapOf(
-            "nome" to binding.etNome.text.toString(),
-            "telefone" to binding.etTelefone.text.toString()
-        )
+                val cadastro = Cadastro(
+                    0,
+                    binding.etNome.text.toString(),
+                    binding.etTelefone.text.toString()
+                )
 
-        banco.collection("cadastro")
-            .document(binding.etCod.text.toString())
-            .set(cadastro)
-            .addOnSuccessListener {
-                Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+                banco.incluir(cadastro)
+
+                Toast.makeText(this@MainActivity, "Sucesso | Incluido", Toast.LENGTH_SHORT).show()
+            } else { //alteracao de registro
+                val cadastro = Cadastro(
+                    binding.etCod.text.toString().toInt(),
+                    binding.etNome.text.toString(),
+                    binding.etTelefone.text.toString()
+                )
+
+                banco.alterar(cadastro)
+
+                Toast.makeText(this@MainActivity, "Sucesso | Editado", Toast.LENGTH_SHORT).show()
+
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(this, "Erro ${e.message}", Toast.LENGTH_SHORT).show()
-            }
 
-        /* if (binding.etCod.text.toString().isEmpty()){ //inclusão de registro
-
-            val cadastro = Cadastro(
-                0,
-                binding.etNome.text.toString(),
-                binding.etTelefone.text.toString()
-            )
-
-            banco.incluir(cadastro)
-
-            Toast.makeText(this, "Sucesso | Incluido", Toast.LENGTH_SHORT).show()
-        } else { //alteracao de registro
-            val cadastro = Cadastro(
-                binding.etCod.text.toString().toInt(),
-                binding.etNome.text.toString(),
-                binding.etTelefone.text.toString()
-            )
-
-            banco.alterar(cadastro)
-
-            Toast.makeText(this, "Sucesso | Editado", Toast.LENGTH_SHORT).show()
-
-        } */
-
-        finish()
+            finish()
+        }
     }
 
     fun btExcluirOnClick() {
-        banco.excluir(binding.etCod.text.toString().toInt())
+        lifecycleScope.launch {
+            banco.excluir(binding.etCod.text.toString().toInt())
 
-        Toast.makeText(this, "Sucesso", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@MainActivity, "Sucesso", Toast.LENGTH_SHORT).show()
 
-        finish()
+            finish()
+        }
     }
 
     fun btPesquisarOnClick() {
@@ -129,14 +118,16 @@ class MainActivity : AppCompatActivity() {
         builder.setCancelable(false)
         builder.setNegativeButton("FECHAR", null)
         builder.setPositiveButton("PESQUISAR", { dialog, which->
-            val cadastro = banco.pesquisar(etCodPesquisa.text.toString().toInt())
+            lifecycleScope.launch {
+                val cadastro = banco.pesquisar(etCodPesquisa.text.toString().toInt())
 
-            if(cadastro != null){
-                binding.etCod.setText(etCodPesquisa.text.toString())
-                binding.etNome.setText(cadastro.nome)
-                binding.etTelefone.setText(cadastro.telefone)
-            } else {
-                Toast.makeText(this, "Registro não Encontrado", Toast.LENGTH_SHORT).show()
+                if(cadastro != null){
+                    binding.etCod.setText(etCodPesquisa.text.toString())
+                    binding.etNome.setText(cadastro.nome)
+                    binding.etTelefone.setText(cadastro.telefone)
+                } else {
+                    Toast.makeText(this@MainActivity, "Registro não Encontrado", Toast.LENGTH_SHORT).show()
+                }
             }
         })
 
